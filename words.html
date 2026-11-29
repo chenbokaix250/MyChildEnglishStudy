@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单词训练 · 小熊跟读屋</title><link rel="stylesheet" href="/style.css?v=7">
+<script defer src="/words-data.js?v=2"></script><script defer src="/activity.js?v=2"></script><script defer src="/pronunciation.js?v=2"></script><script defer src="/words.js?v=5"></script></head>
+<body>
+<header class="top"><div class="brand"><span aria-hidden="true">🐻</span><strong>小熊跟读屋</strong></div><a href="/">返回句子跟读</a></header>
+<main class="word-page">
+<section class="welcome"><div><h1>单词训练</h1><p>每 5 课复习一次，每组 10 个词。可以跟读、练拼写或做翻译题。</p></div></section>
+<section class="practice word-card" aria-label="练习单词">
+<div class="word-nav"><label for="word-lesson">复习范围</label><select id="word-lesson"></select><span id="word-count" class="count"></span></div>
+<div class="sentences" id="word-modes" aria-label="练习方式">
+<button type="button" data-mode="repeat">跟读</button><button type="button" data-mode="spell">拼写</button><button type="button" data-mode="translate">翻译</button>
+</div>
+<div class="sentence"><h2 id="word-prompt"></h2><p id="word-hint"></p></div>
+<div id="word-repeat" class="actions">
+<button type="button" id="word-demo" class="action primary">🔊 听示范</button>
+<button type="button" id="word-record" class="action pink">🎙 开始录音</button>
+<button type="button" id="word-play" class="action green" disabled>▶ 播放录音</button>
+</div>
+<form id="word-spell" class="word-exercise" hidden>
+<label for="word-answer">输入英文</label><div class="word-input"><input id="word-answer" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="word-submit" class="action primary">检查拼写</button></div>
+</form>
+<div id="word-translate" class="word-exercise word-options" hidden aria-label="请选择中文意思"></div>
+<p id="word-steps" class="word-steps" aria-live="polite"></p>
+<p id="word-status" class="status" role="status"></p>
+<div class="bottom"><button type="button" id="word-prev">上一个词</button><button type="button" id="word-next">下一个词</button></div>
+</section></main></body></html>

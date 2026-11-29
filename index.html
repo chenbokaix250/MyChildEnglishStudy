@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小熊跟读屋 · 新概念英语第一册</title>
+<link rel="stylesheet" href="style.css?v=7">
+<script defer src="lessons.js?v=2"></script>
+<script defer src="pronunciation.js?v=2"></script>
+<script defer src="activity.js?v=2"></script>
+<script defer src="practice.js?v=12"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span aria-hidden="true">🐻</span><div><strong>小熊跟读屋</strong><small>ENGLISH CLUB</small></div></div><button class="progress" id="progress" type="button" aria-controls="catalog">🌱 已完成 <b id="total">0</b> / 60 课</button></header>
+<main>
+<section class="welcome"><div><div class="series">新概念英语 · 第一册</div><h1>今天，开口说英语！</h1><p>先听一听，再读一遍，回放听听自己的声音。</p></div><div class="mascot" aria-hidden="true"><span>✦</span>🐻<span>✧</span></div></section>
+<div class="checkin-bar">
+  <button type="button" id="checkin" class="progress">📅 今日打卡</button>
+  <span id="checkin-status" role="status"></span>
+  <a class="word-shortcut" href="/words">单词训练</a>
+  <a id="report-link" href="/report" hidden>学习记录</a>
+</div>
+<div class="workbench">
+<aside class="catalog" id="catalog" aria-labelledby="catalog-title">
+<div class="section-head"><h2 id="catalog-title">课程地图</h2><span>第 1–60 课</span></div>
+<label for="group">选择练习范围</label>
+<select id="group"><option value="0">1–10 · 认识与问候</option><option value="1">11–20 · 衣物与人物</option><option value="2">21–30 · 物品与位置</option><option value="3">31–40 · 动作与计划</option><option value="4">41–50 · 物品与食物</option><option value="5">51–60 · 气候与日常</option></select>
+<nav id="lessons" aria-label="选择课程"></nav>
+</aside>
+<section class="practice" aria-labelledby="lesson-title">
+<div class="section-head"><div><div id="lesson-number" class="series"></div><h2 id="lesson-title" tabindex="-1"></h2></div><span id="sentence-count" class="count"></span></div>
+<div id="sentences" class="sentences" aria-label="选择跟读句"></div>
+<div class="sentence"><p id="english" lang="en-GB"></p><p id="chinese"></p></div>
+<div class="actions">
+<div><button id="listen" class="action primary" type="button">🔊 听示范</button><label class="slow"><input type="checkbox" id="slow" checked> 慢速朗读</label></div>
+<div><button id="record" class="action pink" type="button">🎙 开始录音</button><span>跟着读一遍</span></div>
+<div><button id="play" class="action green" type="button" disabled>▶ 播放我的录音</button><span>听听哪里可以更像</span></div>
+</div>
+<p id="status" class="status" role="status"></p>
+<section id="similarity" class="similarity" hidden aria-labelledby="similarity-title">
+  <h3 id="similarity-title">跟读相似度 · 试用</h3>
+  <p id="similarity-result" role="status"></p>
+  <p class="score-note">评分会适当校正声线差异。请比较新版里同一句的多次练习，环境噪声仍会影响分数。</p>
+</section>
+<audio id="recording" hidden></audio>
+<div class="bottom"><button id="previous" type="button">上一句</button><button id="next" type="button">下一句</button></div>
+<a class="words-link" id="words-link" href="/words" hidden>单词复习</a>
+</section>
+</div>
+<footer>120 句原创跟读 · 练习进度保存在当前浏览器</footer>
+</main>
+</body></html>
