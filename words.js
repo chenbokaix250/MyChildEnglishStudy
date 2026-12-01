@@ -47,7 +47,7 @@ function markDone(skill) {
 
 const entry = () => wordLessons[Math.floor(index / 2)][index % 2];
 const eventData = () => ({ lesson: Math.floor(index / 2) + 1, sentence: index % 2 + 1 });
-const demoUrl = () => '/words-audio/' + (index + 1) + '.m4a?v=shelley-1';
+const demoUrl = () => '/words-audio/' + (index + 1) + '.m4a?v=daniel-2';
 const status = text => { byId('word-status').textContent = text; };
 
 for (let i = 0; i < groupCount; i++) {
