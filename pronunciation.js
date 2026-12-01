@@ -147,7 +147,8 @@ const pronunciation = (() => {
       references.set(url, request);
     }
     const [reference, recording] = await Promise.all([references.get(url), blob.arrayBuffer().then(data => decode(data, true))]);
-    return compareAdapted(reference, recording);
+    const similarity = compareAdapted(reference, recording);
+    return similarity === null ? null : Math.round(50 + similarity * 0.30);
   }
 
   return { features, compare, compareAdapted, score };

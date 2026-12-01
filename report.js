@@ -37,7 +37,7 @@ async function loadReport() {
       totals.append(box);
     }
     renderRows('report-days', daily.map(d => [d.day, d.checked ? '已打卡' : '—', d.opens, d.demos, d.recordings, d.completed, d.average ?? '—', d.wordAttempts]), 8);
-    renderRows('report-scores', scores.map(s => [s.day, s.lesson, s.sentence, s.score + ' / 100']), 4);
+    renderRows('report-scores', scores.map(s => [s.day, s.lesson, s.sentence, s.score + ' 分']), 4);
     status.hidden = true;
   } catch {
     status.textContent = '暂时无法读取学习记录，请刷新重试。';

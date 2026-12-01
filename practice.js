@@ -53,7 +53,7 @@ async function showScore(blob) {
     const value = await pronunciation.score(blob, url);
     if (value !== null) activity.track('score', { ...attempt, score: value });
     if (version !== scoreVersion) return;
-    result.textContent = value === null ? '录音太轻、太短或太长，请再读一遍。' : value + ' / 100';
+    result.textContent = value === null ? '录音太轻、太短或太长，请再读一遍。' : value + ' 分';
   } catch {
     if (version === scoreVersion) result.textContent = '这次无法评分，可以先回放录音。';
   }

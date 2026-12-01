@@ -254,7 +254,7 @@ byId('word-record').onclick = async () => {
       try {
         const score = await pronunciation.score(blob, url);
         if (score !== null) activity.track('word_score', { ...attempt, score });
-        if (version === revision) showWordScore(score === null ? '声音太轻或太短，可以回放检查。' : '跟读相似度 ' + score + ' / 100 · 练习参考');
+        if (version === revision) showWordScore(score === null ? '声音太轻或太短，可以回放检查。' : '跟读相似度 ' + score + ' 分 · 练习范围 50–80');
       } catch {
         if (version === revision) showWordScore('录音可以回放，这次暂时无法评分。');
       }
