@@ -33,7 +33,7 @@ function canSelectSecond() {
 }
 
 function demoUrl() {
-  return 'demo/' + (lesson + 1) + '-' + (sentence + 1) + '.m4a?v=flo';
+  return 'demo/' + (lesson + 1) + '-' + (sentence + 1) + '.m4a?v=shelley-1';
 }
 
 function clearScore() {
@@ -213,7 +213,7 @@ get('listen').onclick = async () => {
   const attempt = { lesson: lesson + 1, sentence: sentence + 1 };
   const version = sentenceVersion;
   demo.src = demoUrl();
-  demo.playbackRate = get('slow').checked ? 0.76 : 1;
+  demo.playbackRate = get('slow').checked ? 0.88 : 1;
   try {
     await demo.play();
     activity.track('demo', attempt);

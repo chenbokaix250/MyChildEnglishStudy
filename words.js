@@ -13,6 +13,7 @@ const progressKey = 'bear-english-word-progress';
 let progress = {};
 try { progress = JSON.parse(localStorage.getItem(progressKey) || '{}') || {}; } catch {}
 const skills = { repeat: '跟读', spell: '拼写', translate: '翻译' };
+const spellingVariants = { colour: ['color'], bike: ['bicycle'] };
 const lastWord = () => (group + 1) * wordsPerGroup - 1;
 const done = (wordIndex, skill) => progress[wordIndex]?.[skill] === true;
 const ready = wordIndex => Object.keys(skills).every(skill => done(wordIndex, skill));
@@ -29,6 +30,14 @@ let clip;
 let revision = 0;
 let demoStarted = false;
 let finishedGroup = false;
+let scoreMessage = '';
+
+function showWordScore(message = scoreMessage) {
+  scoreMessage = message;
+  const output = byId('word-score');
+  output.hidden = mode !== 'repeat' || !message;
+  output.textContent = message;
+}
 
 function markDone(skill) {
   progress[index] = { ...progress[index], [skill]: true };
@@ -38,7 +47,7 @@ function markDone(skill) {
 
 const entry = () => wordLessons[Math.floor(index / 2)][index % 2];
 const eventData = () => ({ lesson: Math.floor(index / 2) + 1, sentence: index % 2 + 1 });
-const demoUrl = () => '/words-audio/' + (index + 1) + '.m4a?v=flo';
+const demoUrl = () => '/words-audio/' + (index + 1) + '.m4a?v=shelley-1';
 const status = text => { byId('word-status').textContent = text; };
 
 for (let i = 0; i < groupCount; i++) {
@@ -54,6 +63,11 @@ function controls() {
   byId('word-next').textContent = index === lastWord() ? (finishedGroup ? '本组已完成' : '完成本组') : '下一个词';
   byId('word-steps').textContent = Object.entries(skills)
     .map(([skill, label]) => label + (done(index, skill) ? ' ✓' : ' 待完成')).join('　');
+  const missing = Object.keys(skills).find(skill => !done(index, skill));
+  const action = byId('word-continue');
+  action.hidden = !missing || missing === mode || busy;
+  action.textContent = missing ? '继续做' + skills[missing] : '';
+  action.onclick = () => switchMode(missing);
   byId('word-demo').disabled = busy;
   byId('word-record').disabled = pending || !demoStarted;
   byId('word-play').disabled = busy || !clip;
@@ -66,25 +80,33 @@ function resetClip() {
   replay.removeAttribute('src');
   if (clip) URL.revokeObjectURL(clip);
   clip = undefined;
+  showWordScore('');
 }
 
 function finishAnswer(kind, correct, text) {
-  activity.track(kind, { ...eventData(), score: correct ? 100 : 0 });
   status(text);
-  if (!correct) return;
-  markDone(kind === 'word_spell' ? 'spell' : 'translate');
-  if (kind === 'word_spell') byId('word-submit').disabled = true;
+  if (correct) {
+    markDone(kind === 'word_spell' ? 'spell' : 'translate');
+    if (kind === 'word_spell') byId('word-submit').disabled = true;
+  }
+  activity.track(kind, { ...eventData(), score: correct ? 100 : 0 });
 }
 
-function render() {
-  resetClip();
-  demoStarted = false;
+function render(newWord = true) {
+  if (newWord) {
+    resetClip();
+    demoStarted = false;
+  } else {
+    demo.pause();
+    replay.pause();
+  }
   status('');
   const [word, chinese] = entry();
   lessons.value = group;
   byId('word-count').textContent = '本组第 ' + (index % wordsPerGroup + 1) + ' / 10 个词';
   for (const button of modes) button.setAttribute('aria-pressed', button.dataset.mode === mode);
   byId('word-repeat').hidden = mode !== 'repeat';
+  showWordScore();
   byId('word-spell').hidden = mode !== 'spell';
   byId('word-translate').hidden = mode !== 'translate';
   const prompt = byId('word-prompt');
@@ -92,6 +114,7 @@ function render() {
   prompt.lang = mode === 'spell' ? 'zh-CN' : 'en-GB';
   byId('word-hint').textContent = mode === 'repeat' ? chinese : mode === 'spell' ? '看中文，写出英文。' : '选出这个词的中文意思。';
   byId('word-spell').reset();
+  byId('word-spelling-hint').textContent = word.split(' ').map(part => part.replace(/[a-z]/gi, '＿')).join(' ');
   byId('word-submit').disabled = false;
   if (mode === 'translate') {
     const all = wordLessons.flat();
@@ -122,7 +145,13 @@ lessons.onchange = () => {
   mode = 'repeat';
   render();
 };
-for (const button of modes) button.onclick = () => { mode = button.dataset.mode; render(); };
+function switchMode(nextMode) {
+  if (nextMode === mode) return;
+  mode = nextMode;
+  // Preserve the current recording and completed demo when moving among this word’s exercises.
+  render(false);
+}
+for (const button of modes) button.onclick = () => switchMode(button.dataset.mode);
 byId('word-prev').onclick = () => {
   if (byId('word-prev').disabled) return;
   index--;
@@ -148,7 +177,8 @@ byId('word-spell').onsubmit = event => {
   const answer = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
   if (!answer) { status('先输入你想到的英文。'); input.focus(); return; }
   const normalizeApostrophe = text => text.replace(/[‘’]/g, "'");
-  const correct = normalizeApostrophe(answer) === normalizeApostrophe(entry()[0].toLowerCase());
+  const word = entry()[0].toLowerCase();
+  const correct = [word, ...(spellingVariants[word] || [])].some(option => normalizeApostrophe(answer) === normalizeApostrophe(option));
   finishAnswer('word_spell', correct, correct ? '拼对了！' : '再试一次，注意字母顺序。');
 };
 
@@ -169,12 +199,17 @@ byId('word-play').onclick = async () => {
   if (!replay.paused) { replay.pause(); return; }
   if (!clip) return;
   const version = revision;
-  replay.currentTime = 0;
   try {
+    // Set the source on the user’s tap so playback starts at the beginning without seeking before metadata.
+    replay.src = clip;
     await replay.play();
-    if (version === revision) markDone('repeat');
+    if (version === revision) {
+      markDone('repeat');
+      status(ready(index) ? '三项都完成了，可以继续。' : '跟读完成！接着完成本词的其他练习。');
+    }
+  } catch (error) {
+    if (version === revision && error.name !== 'AbortError') status('录音暂时无法回放，请重试或重新录音。');
   }
-  catch (error) { if (error.name !== 'AbortError') status('录音暂时无法回放。'); }
 };
 byId('word-record').onclick = async () => {
   if (recording) { stop(); return; }
@@ -213,15 +248,15 @@ byId('word-record').onclick = async () => {
       if (!chunks.length) { status('没有录到声音，请再试一次。'); return; }
       const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0].type });
       clip = URL.createObjectURL(blob);
-      replay.src = clip;
       controls();
-      status('录音完成，正在比较读音…');
+      status('录音完成，请点「播放录音」。');
+      showWordScore('正在比较读音…');
       try {
         const score = await pronunciation.score(blob, url);
         if (score !== null) activity.track('word_score', { ...attempt, score });
-        if (version === revision) status(score === null ? '声音太轻或太短，可以回放检查。' : '跟读相似度 ' + score + ' / 100 · 练习参考');
+        if (version === revision) showWordScore(score === null ? '声音太轻或太短，可以回放检查。' : '跟读相似度 ' + score + ' / 100 · 练习参考');
       } catch {
-        if (version === revision) status('录音可以回放，这次暂时无法评分。');
+        if (version === revision) showWordScore('录音可以回放，这次暂时无法评分。');
       }
     };
     stop = () => {
@@ -229,7 +264,16 @@ byId('word-record').onclick = async () => {
       recording = false;
       pending = true;
       controls();
-      recorder.stop();
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        if (release()) status('录音保存超时，请重录一次。');
+      }, 5_000);
+      try {
+        recorder.stop();
+      } catch {
+        if (release()) status('录音无法保存，请重录一次。');
+        return;
+      }
       activity.track('word_record', attempt);
     };
     recorder.start();
