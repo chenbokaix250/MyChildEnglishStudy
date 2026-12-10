@@ -418,5 +418,285 @@ const lessons = [
     "现在几点了？",
     "It's half past four. Let's go home.",
     "现在四点半。我们回家吧。"
+  ],
+  [
+    "感冒了",
+    "I have a bad cold today.",
+    "我今天感冒很严重。",
+    "Mum says I should rest at home.",
+    "妈妈说我该在家休息。"
+  ],
+  [
+    "他们怎么了",
+    "What's the matter with the twins?",
+    "这对双胞胎怎么了？",
+    "They both have a cough.",
+    "他们俩都在咳嗽。"
+  ],
+  [
+    "医生的建议",
+    "The doctor says I must stay in bed.",
+    "医生说我必须卧床休息。",
+    "Thank you for coming to see me.",
+    "谢谢您来看我。"
+  ],
+  [
+    "请不要这样做",
+    "Don't open the window just yet.",
+    "先别开窗。",
+    "Please be quiet. Ben is asleep.",
+    "请安静。本睡着了。"
+  ],
+  [
+    "我能自己做",
+    "I'm old enough to pack my own bag.",
+    "我已经能自己收拾书包了。",
+    "I can get ready without help.",
+    "我可以自己准备好。"
+  ],
+  [
+    "几点回家",
+    "What time must we be home?",
+    "我们必须几点到家？",
+    "We must be home by a quarter to nine.",
+    "我们必须在八点四十五前到家。"
+  ],
+  [
+    "上个周末",
+    "Where were you on Saturday morning?",
+    "星期六早上你在哪里？",
+    "I was at the museum with my cousin.",
+    "我和表亲在博物馆。"
+  ],
+  [
+    "昨天几点",
+    "What time was the film yesterday?",
+    "昨天的电影几点开始？",
+    "It was at a quarter past three.",
+    "是三点一刻。"
+  ],
+  [
+    "看汽车比赛",
+    "There were many people at the car race.",
+    "汽车比赛现场有很多人。",
+    "A red car was the fastest.",
+    "一辆红色汽车跑得最快。"
+  ],
+  [
+    "他们何时到场",
+    "When were they at the stadium?",
+    "他们什么时候在体育场？",
+    "They were there on Sunday afternoon.",
+    "他们星期日下午在那里。"
+  ],
+  [
+    "一个不礼貌的电话",
+    "A boy called me three times last night.",
+    "昨晚有个男孩给我打了三次电话。",
+    "He was rude, so I ended the call.",
+    "他说话不礼貌，所以我挂了电话。"
+  ],
+  [
+    "你什么时候打电话",
+    "When did you phone your aunt?",
+    "你什么时候给姨妈打电话的？",
+    "I phoned her after dinner.",
+    "我晚饭后给她打的电话。"
+  ],
+  [
+    "去图书馆怎么走",
+    "Could you tell me the way to the library?",
+    "您能告诉我去图书馆怎么走吗？",
+    "Walk straight ahead and turn left at the bank.",
+    "一直往前走，在银行那里左转。"
+  ],
+  [
+    "他们昨天做了什么",
+    "What did the children do yesterday?",
+    "孩子们昨天做了什么？",
+    "They visited the zoo and watched the monkeys.",
+    "他们去了动物园，看了猴子。"
+  ],
+  [
+    "鞋子太紧了",
+    "I tried on these shoes, but they were too tight.",
+    "我试穿了这双鞋，但它们太紧。",
+    "Have you got a more comfortable pair?",
+    "有更舒服的一双吗？"
+  ],
+  [
+    "你何时买的",
+    "When did you buy your new trainers?",
+    "你什么时候买的新运动鞋？",
+    "I bought them last Wednesday.",
+    "我上周三买的。"
+  ],
+  [
+    "牙疼",
+    "I have a terrible toothache.",
+    "我牙疼得厉害。",
+    "Can I see the dentist this afternoon?",
+    "我今天下午能看牙医吗？"
+  ],
+  [
+    "上次看牙",
+    "When did you last see the dentist?",
+    "你上次看牙医是什么时候？",
+    "I had an appointment two weeks ago.",
+    "我两周前约过一次。"
+  ],
+  [
+    "周末购物清单",
+    "We need some flour and eggs for the cake.",
+    "做蛋糕需要一些面粉和鸡蛋。",
+    "Please put both on the shopping list.",
+    "请把两样都记在购物清单上。"
+  ],
+  [
+    "我得去商店",
+    "I must go to the baker's for a loaf of bread.",
+    "我得去面包店买一条面包。",
+    "Then I must go to the greengrocer's for carrots.",
+    "然后我得去蔬果店买胡萝卜。"
+  ],
+  [
+    "晚餐吃什么",
+    "We are having roast beef for dinner.",
+    "我们晚餐吃烤牛肉。",
+    "Would you like some potatoes with it?",
+    "你想配一些土豆吗？"
+  ],
+  [
+    "我吃过午饭了",
+    "I had soup and a sandwich for lunch.",
+    "我午饭吃了汤和一个三明治。",
+    "Then I had a walk in the park.",
+    "然后我在公园散了步。"
+  ],
+  [
+    "假期出发前",
+    "We're going on holiday next week.",
+    "我们下周要去度假。",
+    "Have you packed your passport yet?",
+    "你已经把护照收好了吗？"
+  ],
+  [
+    "你吃过早饭了吗",
+    "Have you had breakfast yet?",
+    "你吃过早饭了吗？",
+    "Yes, I've already had some toast.",
+    "吃过了，我已经吃了些吐司。"
+  ],
+  [
+    "春天去旅行",
+    "Have you ever been to Paris in spring?",
+    "你春天去过巴黎吗？",
+    "Yes, I went there with my family last April.",
+    "去过，我去年四月和家人去了那里。"
+  ],
+  [
+    "你已经做了什么",
+    "What have you done this morning?",
+    "你今天早上已经做了什么？",
+    "I've cleaned my room and finished my homework.",
+    "我已打扫房间并完成了作业。"
+  ],
+  [
+    "路上的小事故",
+    "A car has hit a gate near our school.",
+    "一辆汽车撞上了学校附近的大门。",
+    "Nobody was hurt in the accident.",
+    "事故中没有人受伤。"
+  ],
+  [
+    "这件事做了吗",
+    "Have you called your dad yet?",
+    "你给爸爸打过电话了吗？",
+    "No, but I've sent him a message.",
+    "还没有，但我已经给他发了消息。"
+  ],
+  [
+    "有房子待售",
+    "That house has been for sale since May.",
+    "那套房子从五月起就在出售。",
+    "We have lived next door for five years.",
+    "我们已经在隔壁住了五年。"
+  ],
+  [
+    "已经打包好了吗",
+    "Have you packed the books yet?",
+    "你已经把书打包好了吗？",
+    "Yes, I've put them all in a box.",
+    "是的，我已经把它们全装进一个箱子里了。"
+  ],
+  [
+    "他下周要搬家",
+    "Tom will move to another town next week.",
+    "汤姆下周要搬去另一个镇。",
+    "We will miss him at football practice.",
+    "足球训练时我们会想念他。"
+  ],
+  [
+    "他们什么时候到",
+    "When will your grandparents arrive?",
+    "你的祖父母什么时候到？",
+    "They'll arrive on Friday evening.",
+    "他们星期五晚上到。"
+  ],
+  [
+    "我们的新邻居",
+    "Our new neighbour came back from Japan last month.",
+    "我们的新邻居上个月从日本回来。",
+    "She will visit us on Sunday.",
+    "她星期日会来看我们。"
+  ],
+  [
+    "你何时去伦敦",
+    "When did you go to London?",
+    "你什么时候去的伦敦？",
+    "I went in May, and I'll go again in July.",
+    "我五月去过，七月还会再去。"
+  ],
+  [
+    "在车站买票",
+    "Two tickets to Brighton, please.",
+    "请给我两张去布莱顿的票。",
+    "Will the next train leave from platform two?",
+    "下一班火车会从二号站台出发吗？"
+  ],
+  [
+    "现在准确几点",
+    "What's the exact time now?",
+    "现在准确是几点？",
+    "It's twenty-five past eight.",
+    "现在八点二十五。"
+  ],
+  [
+    "找行李箱",
+    "I'm looking for a small grey suitcase.",
+    "我在找一个灰色的小行李箱。",
+    "There's a yellow tag on its handle.",
+    "它的提手上有一个黄色标签。"
+  ],
+  [
+    "这把伞是谁的",
+    "Whose umbrella is this?",
+    "这把雨伞是谁的？",
+    "Mine is blue, so this one must be yours.",
+    "我的是蓝色的，所以这把肯定是你的。"
+  ],
+  [
+    "摔了一跤",
+    "I slipped on the wet steps.",
+    "我在湿台阶上滑倒了。",
+    "My left ankle hurts when I walk.",
+    "我走路时左脚踝疼。"
+  ],
+  [
+    "转述别人说的话",
+    "Eva says that her ankle feels better.",
+    "伊娃说她的脚踝感觉好多了。",
+    "Her brother says that he will carry her bag.",
+    "她哥哥说他会帮她拿包。"
   ]
 ];

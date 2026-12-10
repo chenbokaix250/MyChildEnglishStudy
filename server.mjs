@@ -112,7 +112,7 @@ function serve(req, res) {
     void recordActivity(req, res);
     return;
   }
-  const audioPath = /^\/demo\/(?:[1-9]|[1-5]\d|60)-[12]\.m4a$|^\/words-audio\/(?:[1-9]|[1-9]\d|1[01]\d|120)\.m4a$/;
+  const audioPath = /^\/demo\/(?:[1-9]\d?|100)-[12]\.m4a$|^\/words-audio\/(?:[1-9]\d?|1\d{2}|200)\.m4a$/;
   if (['HEAD', 'GET'].includes(req.method) && audioPath.test(pathname)) {
     serveDemo(req, res, pathname);
     return;

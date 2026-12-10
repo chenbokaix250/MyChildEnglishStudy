@@ -40,7 +40,7 @@ export function activityStore(folder) {
       const hasLesson = word || ['demo', 'record', 'score', 'complete'].includes(kind);
       const hasSentence = word || ['demo', 'record', 'score'].includes(kind);
       const hasScore = kind === 'score' || (word && kind !== 'word_record');
-      if (hasLesson && (!Number.isInteger(lesson) || lesson < 1 || lesson > 60)) return false;
+      if (hasLesson && (!Number.isInteger(lesson) || lesson < 1 || lesson > 100)) return false;
       if (hasSentence && sentence !== 1 && sentence !== 2) return false;
       if (hasScore && (!Number.isInteger(score) || score < 0 || score > 100)) return false;
       insert.run(id, date.format(time), time, kind, hasLesson ? lesson : null,

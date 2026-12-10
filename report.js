@@ -22,7 +22,7 @@ async function loadReport() {
     const { total, daily, scores } = await response.json();
     const totals = document.getElementById('report-totals');
     for (const [label, value] of [
-      ['打卡天数', total.checkedDays ?? 0], ['完成课程', total.completed + ' / 60'],
+      ['打卡天数', total.checkedDays ?? 0], ['完成课程', total.completed + ' / 100'],
       ['示范播放', total.demos ?? 0], ['录音次数', total.recordings ?? 0],
       ['评分次数', total.scores ?? 0], ['平均相似度', total.average ?? '—'],
       ['单词跟读', total.wordRecordings ?? 0], ['单词评分', total.wordScores ?? 0],
