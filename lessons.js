@@ -276,22 +276,22 @@ const lessons = [
     "打算怎么收拾",
     "Are you going to close the door?",
     "你打算关门吗？",
-    "Yes, and I am going to turn off the light.",
-    "是的，我还打算关灯。"
+    "I'll turn off the light, too.",
+    "我也会把灯关掉。"
   ],
   [
     "看看袋子里",
-    "There is a bottle of juice in my bag.",
-    "我的包里有一瓶果汁。",
+    "There is some juice in my bag.",
+    "我包里有些果汁。",
     "There are two bars of chocolate, too.",
     "还有两块巧克力。"
   ],
   [
     "里面有没有",
-    "Is there a tin of beans in the cupboard?",
-    "橱柜里有一罐豆子吗？",
-    "Yes, it is next to the jar of jam.",
-    "有，就在那罐果酱旁边。"
+    "Is there a tin in the cupboard?",
+    "橱柜里有一个罐头吗？",
+    "Yes, it's next to the jam.",
+    "有，就在果酱旁边。"
   ],
   [
     "快来准备",
@@ -323,8 +323,8 @@ const lessons = [
   ],
   [
     "想喝点什么",
-    "Do you want a cup of tea or coffee?",
-    "你想喝杯茶还是咖啡？",
+    "Would you like tea or coffee?",
+    "你想喝茶还是咖啡？",
     "Tea, please. I like tea with milk.",
     "请给我茶。我喜欢加牛奶的茶。"
   ],
@@ -351,17 +351,17 @@ const lessons = [
   ],
   [
     "家乡的气候",
-    "What is the climate like in your town?",
-    "你们镇的气候怎么样？",
-    "It is warm in spring and hot in summer.",
+    "What's the weather like here?",
+    "这里的天气怎么样？",
+    "It's warm in spring and hot in summer.",
     "春天暖和，夏天炎热。"
   ],
   [
     "来自哪里",
     "Where do you come from?",
     "你来自哪里？",
-    "I come from Canada, but I live in London.",
-    "我来自加拿大，但我住在伦敦。"
+    "I come from Canada.",
+    "我来自加拿大。"
   ],
   [
     "一年四季",
@@ -407,8 +407,8 @@ const lessons = [
   ],
   [
     "还要别的吗",
-    "I would like some bread and a little jam.",
-    "我想要一些面包和一点果酱。",
+    "I'd like some bread and jam.",
+    "我想要些面包和果酱。",
     "Would you like anything else?",
     "您还想要点别的吗？"
   ],
@@ -428,7 +428,7 @@ const lessons = [
   ],
   [
     "他们怎么了",
-    "What's the matter with the twins?",
+    "What's wrong with the twins?",
     "这对双胞胎怎么了？",
     "They both have a cough.",
     "他们俩都在咳嗽。"
@@ -437,8 +437,8 @@ const lessons = [
     "医生的建议",
     "The doctor says I must stay in bed.",
     "医生说我必须卧床休息。",
-    "Thank you for coming to see me.",
-    "谢谢您来看我。"
+    "Thank you, Doctor.",
+    "谢谢您，医生。"
   ],
   [
     "请不要这样做",
@@ -449,8 +449,8 @@ const lessons = [
   ],
   [
     "我能自己做",
-    "I'm old enough to pack my own bag.",
-    "我已经能自己收拾书包了。",
+    "I can pack my own bag.",
+    "我会自己收拾书包。",
     "I can get ready without help.",
     "我可以自己准备好。"
   ],
@@ -458,15 +458,15 @@ const lessons = [
     "几点回家",
     "What time must we be home?",
     "我们必须几点到家？",
-    "We must be home by a quarter to nine.",
-    "我们必须在八点四十五前到家。"
+    "By a quarter to nine.",
+    "最迟八点四十五。"
   ],
   [
     "上个周末",
     "Where were you on Saturday morning?",
     "星期六早上你在哪里？",
-    "I was at the museum with my cousin.",
-    "我和表亲在博物馆。"
+    "I was at the museum.",
+    "我在博物馆。"
   ],
   [
     "昨天几点",
@@ -477,8 +477,8 @@ const lessons = [
   ],
   [
     "看汽车比赛",
-    "There were many people at the car race.",
-    "汽车比赛现场有很多人。",
+    "We were at the car race.",
+    "我们在汽车比赛现场。",
     "A red car was the fastest.",
     "一辆红色汽车跑得最快。"
   ],
@@ -491,9 +491,9 @@ const lessons = [
   ],
   [
     "一个不礼貌的电话",
-    "A boy called me three times last night.",
-    "昨晚有个男孩给我打了三次电话。",
-    "He was rude, so I ended the call.",
+    "A boy called me last night.",
+    "昨晚有个男孩给我打电话。",
+    "He was rude, so I hung up.",
     "他说话不礼貌，所以我挂了电话。"
   ],
   [
@@ -505,24 +505,24 @@ const lessons = [
   ],
   [
     "去图书馆怎么走",
-    "Could you tell me the way to the library?",
-    "您能告诉我去图书馆怎么走吗？",
-    "Walk straight ahead and turn left at the bank.",
-    "一直往前走，在银行那里左转。"
+    "How do I get to the library?",
+    "去图书馆怎么走？",
+    "Turn left at the bank.",
+    "在银行那里左转。"
   ],
   [
     "他们昨天做了什么",
     "What did the children do yesterday?",
     "孩子们昨天做了什么？",
-    "They visited the zoo and watched the monkeys.",
-    "他们去了动物园，看了猴子。"
+    "They saw monkeys at the zoo.",
+    "他们在动物园看到了猴子。"
   ],
   [
     "鞋子太紧了",
-    "I tried on these shoes, but they were too tight.",
-    "我试穿了这双鞋，但它们太紧。",
-    "Have you got a more comfortable pair?",
-    "有更舒服的一双吗？"
+    "These shoes were too tight.",
+    "这双鞋太紧了。",
+    "Have you got a bigger pair?",
+    "你们有大一点的吗？"
   ],
   [
     "你何时买的",
@@ -542,22 +542,22 @@ const lessons = [
     "上次看牙",
     "When did you last see the dentist?",
     "你上次看牙医是什么时候？",
-    "I had an appointment two weeks ago.",
-    "我两周前约过一次。"
+    "I saw the dentist two weeks ago.",
+    "我两周前看过牙医。"
   ],
   [
     "周末购物清单",
-    "We need some flour and eggs for the cake.",
-    "做蛋糕需要一些面粉和鸡蛋。",
+    "We need flour and eggs.",
+    "我们需要面粉和鸡蛋。",
     "Please put both on the shopping list.",
     "请把两样都记在购物清单上。"
   ],
   [
     "我得去商店",
-    "I must go to the baker's for a loaf of bread.",
-    "我得去面包店买一条面包。",
-    "Then I must go to the greengrocer's for carrots.",
-    "然后我得去蔬果店买胡萝卜。"
+    "I must go to the baker's.",
+    "我得去面包店。",
+    "I need a loaf of bread.",
+    "我需要一条面包。"
   ],
   [
     "晚餐吃什么",
@@ -568,10 +568,10 @@ const lessons = [
   ],
   [
     "我吃过午饭了",
-    "I had soup and a sandwich for lunch.",
-    "我午饭吃了汤和一个三明治。",
-    "Then I had a walk in the park.",
-    "然后我在公园散了步。"
+    "I had soup and a sandwich.",
+    "我喝了汤，还吃了个三明治。",
+    "Then I had a walk.",
+    "然后我去散了步。"
   ],
   [
     "假期出发前",
@@ -589,22 +589,22 @@ const lessons = [
   ],
   [
     "春天去旅行",
-    "Have you ever been to Paris in spring?",
-    "你春天去过巴黎吗？",
-    "Yes, I went there with my family last April.",
-    "去过，我去年四月和家人去了那里。"
+    "Have you ever been to Paris?",
+    "你去过巴黎吗？",
+    "Yes, I went there last April.",
+    "去过，我去年四月去的。"
   ],
   [
     "你已经做了什么",
     "What have you done this morning?",
     "你今天早上已经做了什么？",
-    "I've cleaned my room and finished my homework.",
-    "我已打扫房间并完成了作业。"
+    "I've finished my homework.",
+    "我已经完成作业了。"
   ],
   [
     "路上的小事故",
-    "A car has hit a gate near our school.",
-    "一辆汽车撞上了学校附近的大门。",
+    "A car has hit the gate.",
+    "一辆车撞上了大门。",
     "Nobody was hurt in the accident.",
     "事故中没有人受伤。"
   ],
@@ -617,24 +617,24 @@ const lessons = [
   ],
   [
     "有房子待售",
-    "That house has been for sale since May.",
-    "那套房子从五月起就在出售。",
-    "We have lived next door for five years.",
-    "我们已经在隔壁住了五年。"
+    "This house is for sale.",
+    "这套房子待售。",
+    "We've lived here since May.",
+    "我们从五月起就住在这里。"
   ],
   [
     "已经打包好了吗",
     "Have you packed the books yet?",
     "你已经把书打包好了吗？",
-    "Yes, I've put them all in a box.",
-    "是的，我已经把它们全装进一个箱子里了。"
+    "Yes, I've put them in a box.",
+    "是的，我已经把书装进箱子了。"
   ],
   [
     "他下周要搬家",
-    "Tom will move to another town next week.",
-    "汤姆下周要搬去另一个镇。",
-    "We will miss him at football practice.",
-    "足球训练时我们会想念他。"
+    "Tom will move next week.",
+    "汤姆下周要搬家。",
+    "We'll miss him.",
+    "我们会想念他。"
   ],
   [
     "他们什么时候到",
@@ -645,8 +645,8 @@ const lessons = [
   ],
   [
     "我们的新邻居",
-    "Our new neighbour came back from Japan last month.",
-    "我们的新邻居上个月从日本回来。",
+    "Our new neighbour came from Japan.",
+    "我们的新邻居来自日本。",
     "She will visit us on Sunday.",
     "她星期日会来看我们。"
   ],
@@ -654,15 +654,15 @@ const lessons = [
     "你何时去伦敦",
     "When did you go to London?",
     "你什么时候去的伦敦？",
-    "I went in May, and I'll go again in July.",
+    "I went in May. I'll go again in July.",
     "我五月去过，七月还会再去。"
   ],
   [
     "在车站买票",
-    "Two tickets to Brighton, please.",
-    "请给我两张去布莱顿的票。",
-    "Will the next train leave from platform two?",
-    "下一班火车会从二号站台出发吗？"
+    "Two tickets, please.",
+    "请给我两张票。",
+    "Is the train on platform two?",
+    "火车在二号站台吗？"
   ],
   [
     "现在准确几点",
@@ -673,30 +673,30 @@ const lessons = [
   ],
   [
     "找行李箱",
-    "I'm looking for a small grey suitcase.",
-    "我在找一个灰色的小行李箱。",
-    "There's a yellow tag on its handle.",
-    "它的提手上有一个黄色标签。"
+    "I'm looking for my suitcase.",
+    "我在找我的行李箱。",
+    "It's grey, with a yellow tag.",
+    "它是灰色的，上面有一个黄色标签。"
   ],
   [
     "这把伞是谁的",
     "Whose umbrella is this?",
     "这把雨伞是谁的？",
-    "Mine is blue, so this one must be yours.",
-    "我的是蓝色的，所以这把肯定是你的。"
+    "Mine is blue. This one is yours.",
+    "我的是蓝色的。这把是你的。"
   ],
   [
     "摔了一跤",
     "I slipped on the wet steps.",
     "我在湿台阶上滑倒了。",
-    "My left ankle hurts when I walk.",
-    "我走路时左脚踝疼。"
+    "My ankle hurts.",
+    "我脚踝疼。"
   ],
   [
     "转述别人说的话",
-    "Eva says that her ankle feels better.",
-    "伊娃说她的脚踝感觉好多了。",
-    "Her brother says that he will carry her bag.",
-    "她哥哥说他会帮她拿包。"
+    "Eva says she feels better.",
+    "伊娃说她感觉好多了。",
+    "Ben says he'll carry her bag.",
+    "本说他会帮她拿包。"
   ]
 ];

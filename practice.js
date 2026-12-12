@@ -33,7 +33,7 @@ function canSelectSecond() {
 }
 
 function demoUrl() {
-  return 'demo/' + (lesson + 1) + '-' + (sentence + 1) + '.m4a?v=daniel-2';
+  return 'demo/' + (lesson + 1) + '-' + (sentence + 1) + '.m4a?v=daniel-3';
 }
 
 function clearScore() {
