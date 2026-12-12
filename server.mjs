@@ -17,6 +17,8 @@ const files = new Map([
   ['/style.css', ['style.css', 'text/css']],
   ['/lessons.js', ['lessons.js', 'text/javascript']],
   ['/practice.js', ['practice.js', 'text/javascript']],
+  ['/rewards.js', ['rewards.js', 'text/javascript']],
+  ['/reward-games.js', ['reward-games.js', 'text/javascript']],
   ['/words', ['words.html', 'text/html']],
   ['/words-data.js', ['words-data.js', 'text/javascript']],
   ['/words.js', ['words.js', 'text/javascript']],

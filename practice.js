@@ -22,10 +22,27 @@ let sentenceVersion = 0;
 let demoStarted = false;
 let replayStarted = false;
 const firstSentencePracticed = new Set();
+const firstScores = new Map();
+let recordingScore;
+let finalVisitDone = false;
+let rewardQueue = Promise.resolve();
+
+function submitReward(lessonNumber, first, second) {
+  rewardQueue = rewardQueue.then(async () => {
+    const scores = await Promise.all([first, second]);
+    await rewards.finish(lessonNumber, scores);
+    renderReward();
+  }).catch(() => {});
+}
+
+get('reward-button').addEventListener('click', () => {
+  stopPlayback();
+  updateButtons();
+});
 
 function canAdvance() {
   return mode === 'idle' && demoStarted && replayStarted &&
-    !(lesson === lessons.length - 1 && sentence === 1 && completed.has(lessons.length));
+    !finalVisitDone;
 }
 
 function canSelectSecond() {
@@ -52,10 +69,11 @@ async function showScore(blob) {
   try {
     const value = await pronunciation.score(blob, url);
     if (value !== null) activity.track('score', { ...attempt, score: value });
-    if (version !== scoreVersion) return;
-    result.textContent = value === null ? '录音太轻、太短或太长，请再读一遍。' : value + ' 分';
+    if (version === scoreVersion) result.textContent = value === null ? '录音太轻、太短或太长，请再读一遍。' : value + ' 分';
+    return value;
   } catch {
     if (version === scoreVersion) result.textContent = '这次无法评分，可以先回放录音。';
+    return null;
   }
 }
 
@@ -67,6 +85,7 @@ function updateButtons() {
   const idle = mode === 'idle';
   const canNavigate = idle || mode === 'saving';
   get('listen').disabled = !idle;
+  get('reward-button').disabled = !idle;
   get('record').disabled = !demoStarted || mode === 'requesting' || mode === 'saving';
   get('record').textContent = mode === 'recording' ? '⏹ 停止录音' : '🎙 开始录音';
   get('play').disabled = !recordingUrl || !idle;
@@ -92,6 +111,7 @@ function clearRecording() {
   audio.removeAttribute('src');
   if (recordingUrl) URL.revokeObjectURL(recordingUrl);
   recordingUrl = undefined;
+  recordingScore = undefined;
   replayStarted = false;
 }
 
@@ -145,13 +165,13 @@ function render() {
     button.setAttribute('aria-pressed', index === sentence);
     button.onclick = () => {
       if (index === 1 && !canSelectSecond()) return;
-      if (index === 1 && sentence === 0 && canAdvance()) firstSentencePracticed.add(lesson);
+      if (index === 1 && sentence === 0 && canAdvance()) rememberFirst();
       select(lesson, index);
       get('sentences').children[index].focus();
     };
     return button;
   }));
-  get('next').textContent = sentence ? (completed.has(lesson + 1) ? (lesson === lessons.length - 1 ? '已完成' : '下一课') : '完成本课') : '下一句';
+  get('next').textContent = sentence ? (completed.has(lesson + 1) ? (lesson === lessons.length - 1 ? (finalVisitDone ? '已完成' : '完成练习') : '下一课') : '完成本课') : '下一句';
   renderCatalog();
   updateButtons();
 }
@@ -162,6 +182,7 @@ function select(index, line, focusTitle = false) {
     discardPendingRecording?.();
     clearRecording();
     sentenceVersion++;
+    finalVisitDone = false;
     demoStarted = false;
   }
   lesson = index;
@@ -169,7 +190,11 @@ function select(index, line, focusTitle = false) {
   get('group').value = Math.floor(index / 10);
   announce(demoStarted ? '' : '先听示范，再录音并回放，即可继续。');
   render();
-  if (focusTitle) get('lesson-title').focus();
+  if (focusTitle) {
+    const title = get('lesson-title');
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: 'nearest' });
+  }
 }
 
 get('group').onchange = () => {
@@ -184,13 +209,32 @@ get('previous').onclick = () => {
   if (sentence) select(lesson, 0);
   else select(lesson - 1, firstSentencePracticed.has(lesson - 1) || completed.has(lesson) ? 1 : 0, true);
 };
+function rememberFirst() {
+  firstSentencePracticed.add(lesson);
+  firstScores.set(lesson, recordingScore);
+}
+
 get('next').onclick = () => {
   if (!canAdvance()) return;
   if (!sentence) {
-    firstSentencePracticed.add(lesson);
+    rememberFirst();
     return select(lesson, 1);
   }
-  if (completed.has(lesson + 1)) return select(lesson + 1, 0, true);
+  const lastLesson = lesson === lessons.length - 1;
+  if (firstScores.has(lesson)) {
+    submitReward(lesson + 1, firstScores.get(lesson), recordingScore);
+    firstScores.delete(lesson);
+  } else if (!completed.has(lesson + 1)) {
+    submitReward(lesson + 1, null, recordingScore);
+  }
+  if (lastLesson) finalVisitDone = true;
+  if (completed.has(lesson + 1)) {
+    if (!lastLesson) return select(lesson + 1, 0, true);
+    stopPlayback();
+    render();
+    announce('完成本课练习。');
+    return;
+  }
   completed.add(lesson + 1);
   activity.track('complete', { lesson: lesson + 1 });
   let saved = true;
@@ -276,7 +320,7 @@ get('record').onclick = async () => {
         const blob = new Blob(chunks, { type: recorder.mimeType || chunks[0].type });
         recordingUrl = URL.createObjectURL(blob);
         audio.src = recordingUrl;
-        void showScore(blob);
+        recordingScore = showScore(blob);
       }
       cleanup();
       announce(chunks.length ? '录音完成。点「播放我的录音」后即可继续。' : '没有录到声音，请再试一次。');

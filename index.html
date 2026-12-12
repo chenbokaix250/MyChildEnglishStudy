@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小熊跟读屋 · 新概念英语第一册</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script defer src="lessons.js?v=4"></script>
 <script defer src="pronunciation.js?v=3"></script>
 <script defer src="activity.js?v=2"></script>
-<script defer src="practice.js?v=16"></script>
+<script defer src="rewards.js"></script>
+<script defer src="reward-games.js"></script>
+<script defer src="practice.js?v=17"></script>
 </head>
-<body>
+<body class="practice-home">
 <header class="top"><div class="brand"><span aria-hidden="true">🐻</span><div><strong>小熊跟读屋</strong><small>ENGLISH CLUB</small></div></div><button class="progress" id="progress" type="button" aria-controls="catalog">🌱 已完成 <b id="total">0</b> / 100 课</button></header>
 <main>
 <section class="welcome"><div><div class="series">新概念英语 · 第一册</div><h1>今天，开口说英语！</h1><p>先听一听，再读一遍，回放听听自己的声音。</p></div><div class="mascot" aria-hidden="true"><span>✦</span>🐻<span>✧</span></div></section>
@@ -18,6 +20,7 @@
   <button type="button" id="checkin" class="progress">📅 今日打卡</button>
   <span id="checkin-status" role="status"></span>
   <a class="word-shortcut" href="/words">单词训练</a>
+  <button type="button" id="reward-button" class="progress">🎮 游戏奖励</button>
   <a id="report-link" href="/report" hidden>学习记录</a>
 </div>
 <div class="workbench">
@@ -36,6 +39,7 @@
 <div><button id="record" class="action pink" type="button">🎙 开始录音</button><span>跟着读一遍</span></div>
 <div><button id="play" class="action green" type="button" disabled>▶ 播放我的录音</button><span>听听哪里可以更像</span></div>
 </div>
+<div class="bottom"><button id="previous" type="button">上一句</button><button id="next" type="button">下一句</button></div>
 <p id="status" class="status" role="status"></p>
 <section id="similarity" class="similarity" hidden aria-labelledby="similarity-title">
   <h3 id="similarity-title">跟读相似度 · 试用</h3>
@@ -43,10 +47,25 @@
   <p class="score-note">跟读评分范围是 50–80 分。评分会适当校正声线差异。请比较新版里同一句的多次练习，环境噪声仍会影响分数。</p>
 </section>
 <audio id="recording" hidden></audio>
-<div class="bottom"><button id="previous" type="button">上一句</button><button id="next" type="button">下一句</button></div>
 <a class="words-link" id="words-link" href="/words" hidden>单词复习</a>
 </section>
 </div>
 <footer>200 句原创跟读 · 练习进度保存在当前浏览器</footer>
 </main>
+<dialog id="reward-games" class="game-dialog" aria-labelledby="game-title">
+<div class="section-head"><h2 id="game-title">游戏奖励</h2><button type="button" id="game-close" class="progress">返回学习</button></div>
+<p id="game-status" role="status"></p>
+<div id="game-choices" class="game-picks" hidden>
+<button type="button" class="action green" data-game="snake">贪吃蛇</button>
+<button type="button" class="action pink" data-game="blocks">落块拼图</button>
+<button type="button" class="action primary" data-game="bricks">打砖块</button>
+</div>
+<div id="game-play" hidden>
+<div class="section-head"><p id="game-hint"></p><strong id="game-time" class="count" role="timer"></strong></div>
+<canvas id="game-board" width="320" height="224" aria-label="游戏画板"></canvas>
+<div id="game-controls" aria-label="游戏控制">
+<button type="button" class="progress" data-key="left">左</button><button type="button" class="progress" data-key="up">上 / 旋转</button><button type="button" class="progress" data-key="down">下</button><button type="button" class="progress" data-key="right">右</button><button type="button" class="progress" data-key="drop">落下</button>
+</div>
+</div>
+</dialog>
 </body></html>

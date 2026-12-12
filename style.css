@@ -39,3 +39,39 @@ main{max-width:1200px;padding:0 32px;margin:auto}.welcome{border-radius:32px;bac
 
 .catalog-review{grid-column:1/-1}
 .word-steps{margin-top:12px;font-size:.9rem;font-weight:700;color:var(--violet)}
+
+.practice-home .bottom{margin-top:14px}
+.game-dialog{width:min(94vw,550px);max-height:94dvh;overflow:auto;padding:18px;border:1px solid var(--border);border-radius:22px;color:var(--ink)}
+.game-dialog::backdrop{background:#23163f99}
+.game-dialog h2{margin:0}
+.game-dialog .section-head{margin-bottom:8px}
+.game-picks,#game-controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.game-picks button{width:auto;padding-inline:14px}
+.game-dialog [hidden]{display:none!important}
+#game-status:not(:empty){margin:10px 0}
+#game-hint{font-size:.9rem}
+#game-board{display:block;width:auto;height:auto;max-width:100%;max-height:44dvh;margin:8px auto;border-radius:12px;touch-action:none}
+#game-controls button,.game-dialog #game-close{min-height:44px}
+#reward-button.reward-ready{background:#d9f5e6;color:#165e3e}
+@media(max-width:1100px),(pointer:coarse){
+  .practice-home .welcome{display:none}
+  .practice-home .top{min-height:62px;padding-block:8px}
+  .practice-home .checkin-bar{margin-top:4px;gap:7px}
+  .practice-home .checkin-bar button{min-height:44px}
+  .practice-home .workbench{margin-top:8px;gap:12px}
+  .practice-home .practice,.word-card{padding:14px}
+  .practice-home .sentence,.word-card .sentence{min-height:88px;padding:14px;gap:4px}
+  .practice-home .sentences,.word-card .sentences{margin:8px 0}
+  .practice-home .actions,.word-card .actions{margin-top:8px}
+  .practice-home .actions span{display:none}
+  .practice-home .bottom,.word-card .bottom{margin-top:8px;padding-top:8px}
+  .practice-home .status,.word-card .status{min-height:1.5em;margin-top:6px}
+  .practice-home .similarity{margin:4px 0 0;padding:5px 10px}
+  .practice-home .similarity h3,.practice-home .similarity .score-note{display:none}
+  .practice-home #similarity-result{font-size:1rem;margin:0}
+  .word-page .welcome{min-height:0;padding:12px 16px}
+  .word-page .welcome h1{font-size:1.6rem;margin:0}
+  .word-page .welcome p{display:none}
+  .word-card{margin-top:8px}
+  .word-card .word-options{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+}
