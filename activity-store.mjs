@@ -16,7 +16,11 @@ export function activityStore(folder) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS single_checkin ON events(day) WHERE kind = 'checkin';
   `);
-  const insert = db.prepare('INSERT OR IGNORE INTO events VALUES (?, ?, ?, ?, ?, ?, ?)');
+  if (!db.prepare('PRAGMA table_info(events)').all().some(column => column.name === 'score_version')) {
+    db.exec('ALTER TABLE events ADD COLUMN score_version INTEGER');
+  }
+  const insert = db.prepare(`INSERT OR IGNORE INTO events
+    (id, day, time, kind, lesson, sentence, score, score_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
   const total = db.prepare(`SELECT COUNT(DISTINCT CASE WHEN kind = 'complete' THEN lesson END) AS completed,
     SUM(kind = 'checkin') AS checkedDays, SUM(kind = 'record') AS recordings,
     SUM(kind = 'demo') AS demos, SUM(kind = 'score') AS scores, ROUND(AVG(CASE WHEN kind = 'score' THEN score END)) AS average,
@@ -27,14 +31,14 @@ export function activityStore(folder) {
     ROUND(AVG(CASE WHEN kind = 'score' THEN score END)) AS average,
     SUM(kind IN ('word_record', 'word_spell', 'word_translate')) AS wordAttempts, COUNT(DISTINCT CASE WHEN kind = 'complete' THEN lesson END) AS completed
     FROM events GROUP BY day ORDER BY day DESC LIMIT 30`);
-  const scores = db.prepare(`SELECT day, lesson, sentence, score FROM events
+  const scores = db.prepare(`SELECT day, lesson, sentence, score, score_version AS scoreVersion FROM events
     WHERE kind = 'score' ORDER BY time DESC LIMIT 30`);
   const check = db.prepare("SELECT 1 FROM events WHERE day = ? AND kind = 'checkin'");
 
   return {
     add(event) {
       if (!event || typeof event.id !== 'string' || !uuid.test(event.id) || !types.has(event.kind)) return false;
-      const { id, kind, time, lesson, sentence, score } = event;
+      const { id, kind, time, lesson, sentence, score, scoreVersion } = event;
       if (!Number.isSafeInteger(time) || time < Date.UTC(2026, 0, 1) || time > Date.now() + 300_000) return false;
       const word = kind.startsWith('word_');
       const hasLesson = word || ['demo', 'record', 'score', 'complete'].includes(kind);
@@ -44,7 +48,8 @@ export function activityStore(folder) {
       if (hasSentence && sentence !== 1 && sentence !== 2) return false;
       if (hasScore && (!Number.isInteger(score) || score < 0 || score > 100)) return false;
       insert.run(id, date.format(time), time, kind, hasLesson ? lesson : null,
-        hasSentence ? sentence : null, hasScore ? score : null);
+        hasSentence ? sentence : null, hasScore ? score : null,
+        (kind === 'score' || kind === 'word_score') && scoreVersion === 2 ? 2 : null);
       return true;
     },
     today: () => !!check.get(date.format(Date.now())),

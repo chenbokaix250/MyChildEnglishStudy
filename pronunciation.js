@@ -126,6 +126,17 @@ const pronunciation = (() => {
     return Math.max(...recordings.map((recording, i) => compare(reference, recording, scales[i])));
   }
 
+  // Keep the old 68-point reward threshold (raw 59), with more resolution around it.
+  const scoreCurve = [[0, 50], [43, 55], [50, 59], [59, 68], [68, 75], [82, 78], [100, 80]];
+  function practiceScore(similarity) {
+    if (!Number.isFinite(similarity)) return null;
+    const raw = Math.min(100, Math.max(0, similarity));
+    const upper = scoreCurve.findIndex(([point], index) => index > 0 && raw <= point);
+    const [start, minimum] = scoreCurve[upper - 1];
+    const [end, maximum] = scoreCurve[upper];
+    return Math.round(minimum + (raw - start) / (end - start) * (maximum - minimum));
+  }
+
   const references = new Map();
   let decoder;
   async function decode(data, adaptVoice = false) {
@@ -148,8 +159,8 @@ const pronunciation = (() => {
     }
     const [reference, recording] = await Promise.all([references.get(url), blob.arrayBuffer().then(data => decode(data, true))]);
     const similarity = compareAdapted(reference, recording);
-    return similarity === null ? null : Math.round(50 + similarity * 0.30);
+    return practiceScore(similarity);
   }
 
-  return { features, compare, compareAdapted, score };
+  return { features, compare, compareAdapted, practiceScore, score, version: 2 };
 })();

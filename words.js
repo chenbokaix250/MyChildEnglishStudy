@@ -253,7 +253,7 @@ byId('word-record').onclick = async () => {
       showWordScore('正在比较读音…');
       try {
         const score = await pronunciation.score(blob, url);
-        if (score !== null) activity.track('word_score', { ...attempt, score });
+        if (score !== null) activity.track('word_score', { ...attempt, score, scoreVersion: pronunciation.version });
         if (version === revision) showWordScore(score === null ? '声音太轻或太短，可以回放检查。' : '跟读相似度 ' + score + ' 分 · 练习范围 50–80');
       } catch {
         if (version === revision) showWordScore('录音可以回放，这次暂时无法评分。');
