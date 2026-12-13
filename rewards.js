@@ -9,13 +9,12 @@ const rewards = (() => {
       const saved = localStorage.getItem(key);
       if (saved === null) {
         const previous = JSON.parse(localStorage.getItem('bear-english-game-rewards-v1') || '{}');
-        const used = (previous.used || []).flatMap(lesson => [lesson * 2 - 1, lesson * 2]);
-        return { run: 0, last: 0, ticket: !!previous.ticket, used };
+        return { run: 0, ticket: !!previous.ticket };
       }
       const state = JSON.parse(saved);
-      return { run: state.run || 0, last: state.last || 0, ticket: !!state.ticket, used: state.used || [] };
+      return { run: state.run || 0, ticket: !!state.ticket };
     } catch {
-      return { run: 0, last: 0, ticket: false, used: [] };
+      return { run: 0, ticket: false };
     }
   }
 
@@ -37,18 +36,14 @@ const rewards = (() => {
     return navigator.locks ? navigator.locks.request(key, apply) : Promise.resolve(apply());
   }
 
-  function finish(sentenceNumber, score) {
+  function finish(score) {
     return update(state => {
-      if (state.ticket || state.used.includes(sentenceNumber)) return false;
+      if (state.ticket) return false;
       const qualifies = Number.isInteger(score) && score >= minimumScore && score <= 80;
-      if (qualifies && sentenceNumber === state.last) return false;
-      state.run = qualifies ? (sentenceNumber === state.last + 1 ? state.run + 1 : 1) : 0;
-      state.last = qualifies ? sentenceNumber : 0;
+      state.run = qualifies ? state.run + 1 : 0;
       if (state.run !== size) return false;
-      state.used.push(...Array.from({ length: size }, (_, i) => sentenceNumber - size + 1 + i));
       state.ticket = true;
       state.run = 0;
-      state.last = 0;
       return true;
     });
   }

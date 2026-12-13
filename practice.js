@@ -26,9 +26,9 @@ let recordingScore;
 let finalVisitDone = false;
 let rewardQueue = Promise.resolve();
 
-function submitReward(sentenceNumber, score) {
+function submitReward(score) {
   rewardQueue = rewardQueue.then(async () => {
-    await rewards.finish(sentenceNumber, await score);
+    await rewards.finish(await score);
     renderReward();
   }).catch(() => {});
 }
@@ -335,7 +335,7 @@ get('play').onclick = async () => {
       await audio.play();
       if (recordingUrl === currentUrl) {
         previewing = !audio.paused;
-        if (!replayStarted) submitReward(lesson * 2 + sentence + 1, recordingScore);
+        if (!replayStarted) submitReward(recordingScore);
         replayStarted = true;
         announce('可以继续，也可以听完这段录音。');
       }
