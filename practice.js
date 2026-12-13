@@ -23,7 +23,8 @@ let demoStarted = false;
 let replayStarted = false;
 const firstSentencePracticed = new Set();
 let recordingScore;
-let finalVisitDone = false;
+let visitDone = false;
+let firstLineDoneThisVisit = false;
 let rewardQueue = Promise.resolve();
 
 function submitReward(score) {
@@ -40,7 +41,7 @@ get('reward-button').addEventListener('click', () => {
 
 function canAdvance() {
   return mode === 'idle' && demoStarted && replayStarted &&
-    !finalVisitDone;
+    !(visitDone && lesson === lessons.length - 1);
 }
 
 function canSelectSecond() {
@@ -163,13 +164,17 @@ function render() {
     button.setAttribute('aria-pressed', index === sentence);
     button.onclick = () => {
       if (index === 1 && !canSelectSecond()) return;
-      if (index === 1 && sentence === 0 && canAdvance()) firstSentencePracticed.add(lesson);
+      if (index === 1 && sentence === 0 && canAdvance()) completeFirstLine();
       select(lesson, index);
       get('sentences').children[index].focus();
     };
     return button;
   }));
-  get('next').textContent = sentence ? (completed.has(lesson + 1) ? (lesson === lessons.length - 1 ? (finalVisitDone ? '已完成' : '完成练习') : '下一课') : '完成本课') : '下一句';
+  const nextLabel = !sentence ? '下一句' :
+    visitDone ? (lesson === lessons.length - 1 ? '已完成' : '下一课') :
+    !firstLineDoneThisVisit ? '从第一句开始' :
+    completed.has(lessonNumber) ? '完成本次复习' : '完成本课';
+  get('next').textContent = nextLabel;
   renderCatalog();
   updateButtons();
 }
@@ -180,7 +185,8 @@ function select(index, line, focusTitle = false) {
     discardPendingRecording?.();
     clearRecording();
     sentenceVersion++;
-    finalVisitDone = false;
+    visitDone = false;
+    if (index !== lesson || line === 0) firstLineDoneThisVisit = false;
     demoStarted = false;
   }
   lesson = index;
@@ -207,34 +213,40 @@ get('previous').onclick = () => {
   if (sentence) select(lesson, 0);
   else select(lesson - 1, firstSentencePracticed.has(lesson - 1) || completed.has(lesson) ? 1 : 0, true);
 };
+function completeFirstLine() {
+  firstSentencePracticed.add(lesson);
+  firstLineDoneThisVisit = true;
+}
+
 get('next').onclick = () => {
   if (!canAdvance()) return;
   if (!sentence) {
-    firstSentencePracticed.add(lesson);
+    completeFirstLine();
     return select(lesson, 1);
   }
-  const lastLesson = lesson === lessons.length - 1;
-  if (lastLesson) finalVisitDone = true;
-  if (completed.has(lesson + 1)) {
-    if (!lastLesson) return select(lesson + 1, 0, true);
-    stopPlayback();
-    render();
-    announce('完成本课练习。');
-    return;
-  }
-  completed.add(lesson + 1);
-  activity.track('complete', { lesson: lesson + 1 });
+  if (visitDone) return select(lesson + 1, 0, true);
+  if (!firstLineDoneThisVisit) return select(lesson, 0, true);
+
+  const lessonNumber = lesson + 1;
+  const repeat = completed.has(lessonNumber);
+  visitDone = true;
+  activity.track('complete', { lesson: lessonNumber });
   let saved = true;
-  try { localStorage.setItem('bear-english-completed', JSON.stringify([...completed])); }
-  catch { saved = false; }
-  const reviewDue = (lesson + 1) % 5 === 0;
-  if (lesson < lessons.length - 1 && !reviewDue) select(lesson + 1, 0, true);
+  if (!repeat) {
+    completed.add(lessonNumber);
+    try { localStorage.setItem('bear-english-completed', JSON.stringify([...completed])); }
+    catch { saved = false; }
+  }
+
+  const reviewDue = lessonNumber % 5 === 0;
+  if (lessonNumber < lessons.length && !reviewDue) select(lesson + 1, 0, true);
   else {
-    discardPendingRecording?.();
     stopPlayback();
     render();
   }
-  announce((completed.size === lessons.length ? '太棒了，' + lessons.length + ' 课都完成了！' : '完成一课，继续加油！') + (reviewDue ? ' 现在可以做下方的单词复习。' : '') + (saved ? '' : ' 当前浏览器无法保存进度。'));
+  const message = repeat ? '本次复习已记录。' :
+    completed.size === lessons.length ? '太棒了，' + lessons.length + ' 课都完成了！' : '完成一课，继续加油！';
+  announce(message + (reviewDue ? ' 现在可以做下方的单词复习。' : '') + (saved ? '' : ' 当前浏览器无法保存进度。'));
 };
 
 get('listen').onclick = async () => {

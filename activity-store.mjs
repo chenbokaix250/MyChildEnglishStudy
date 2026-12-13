@@ -22,6 +22,7 @@ export function activityStore(folder) {
   const insert = db.prepare(`INSERT OR IGNORE INTO events
     (id, day, time, kind, lesson, sentence, score, score_version) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
   const total = db.prepare(`SELECT COUNT(DISTINCT CASE WHEN kind = 'complete' THEN lesson END) AS completed,
+    COUNT(CASE WHEN kind = 'complete' THEN 1 END) AS completionAttempts,
     SUM(kind = 'checkin') AS checkedDays, SUM(kind = 'record') AS recordings,
     SUM(kind = 'demo') AS demos, SUM(kind = 'score') AS scores, ROUND(AVG(CASE WHEN kind = 'score' THEN score END)) AS average,
     SUM(kind = 'word_record') AS wordRecordings, SUM(kind = 'word_score') AS wordScores,
@@ -29,7 +30,8 @@ export function activityStore(folder) {
   const daily = db.prepare(`SELECT day, MAX(kind = 'checkin') AS checked, SUM(kind = 'open') AS opens,
     SUM(kind = 'demo') AS demos, SUM(kind = 'record') AS recordings, SUM(kind = 'score') AS scores,
     ROUND(AVG(CASE WHEN kind = 'score' THEN score END)) AS average,
-    SUM(kind IN ('word_record', 'word_spell', 'word_translate')) AS wordAttempts, COUNT(DISTINCT CASE WHEN kind = 'complete' THEN lesson END) AS completed
+    SUM(kind IN ('word_record', 'word_spell', 'word_translate')) AS wordAttempts, COUNT(DISTINCT CASE WHEN kind = 'complete' THEN lesson END) AS completed,
+    COUNT(CASE WHEN kind = 'complete' THEN 1 END) AS completionAttempts
     FROM events GROUP BY day ORDER BY day DESC LIMIT 30`);
   const scores = db.prepare(`SELECT day, lesson, sentence, score, score_version AS scoreVersion FROM events
     WHERE kind = 'score' ORDER BY time DESC LIMIT 30`);
