@@ -2,7 +2,7 @@
 
 const rewards = (() => {
   const key = 'bear-english-game-rewards-v2';
-  const target = 68;
+  const minimumScore = 63;
   const size = 5;
   function read() {
     try {
@@ -40,7 +40,7 @@ const rewards = (() => {
   function finish(sentenceNumber, score) {
     return update(state => {
       if (state.ticket || state.used.includes(sentenceNumber)) return false;
-      const qualifies = Number.isInteger(score) && score >= target && score <= 80;
+      const qualifies = Number.isInteger(score) && score >= minimumScore && score <= 80;
       if (qualifies && sentenceNumber === state.last) return false;
       state.run = qualifies ? (sentenceNumber === state.last + 1 ? state.run + 1 : 1) : 0;
       state.last = qualifies ? sentenceNumber : 0;
@@ -61,5 +61,5 @@ const rewards = (() => {
     });
   }
 
-  return { read, finish, redeem };
+  return { read, finish, redeem, minimumScore };
 })();

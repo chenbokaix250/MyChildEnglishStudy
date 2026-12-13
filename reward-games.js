@@ -30,7 +30,7 @@ rewardButton.onclick = () => {
   gameChoices.hidden = !ticket;
   gamePlay.hidden = true;
   gameStatus.textContent = ticket ? '选一个游戏。开始后最多玩 60 秒。' :
-    '连续跟读 5 个相邻句子，每句至少 68 分并回放录音。当前 ' + run + ' / 5 句。';
+    '连续跟读 5 个相邻句子，每句至少 ' + rewards.minimumScore + ' 分并回放录音。当前 ' + run + ' / 5 句。';
   gamePanel.showModal();
 };
 
