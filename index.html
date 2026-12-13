@@ -9,7 +9,7 @@
 <script defer src="pronunciation.js?v=3"></script>
 <script defer src="activity.js?v=2"></script>
 <script defer src="rewards.js?v=2"></script>
-<script defer src="reward-games.js?v=2"></script>
+<script defer src="reward-games.js?v=3"></script>
 <script defer src="practice.js?v=18"></script>
 </head>
 <body class="practice-home">
@@ -63,7 +63,8 @@
 <div id="game-play" hidden>
 <div class="section-head"><p id="game-hint"></p><strong id="game-time" class="count" role="timer"></strong></div>
 <canvas id="game-board" width="320" height="224" aria-label="游戏画板"></canvas>
-<div id="game-controls" aria-label="游戏控制">
+<button type="button" id="game-start" class="action primary" hidden>开始游戏</button>
+<div id="game-controls" aria-label="游戏控制" hidden>
 <button type="button" class="progress" data-key="left">左</button><button type="button" class="progress" data-key="up">上 / 旋转</button><button type="button" class="progress" data-key="down">下</button><button type="button" class="progress" data-key="right">右</button><button type="button" class="progress" data-key="drop">落下</button>
 </div>
 </div>

@@ -8,9 +8,11 @@ const gamePlay = document.getElementById('game-play');
 const gameTime = document.getElementById('game-time');
 const gameStatus = document.getElementById('game-status');
 const gameButtons = document.getElementById('game-controls');
+const startButton = document.getElementById('game-start');
 const rewardButton = document.getElementById('reward-button');
 const gameDuration = 60_000;
 const games = { snake: makeSnake, blocks: makeBlocks, bricks: makeBricks };
+let pendingGame;
 let activeGame;
 let deadline;
 let frame;
@@ -35,6 +37,7 @@ rewardButton.onclick = () => {
 document.getElementById('game-close').onclick = () => gamePanel.close();
 function finishGame(message) {
   cancelAnimationFrame(frame);
+  pendingGame = undefined;
   activeGame = undefined;
   gamePlay.hidden = true;
   gameStatus.textContent = message;
@@ -44,28 +47,56 @@ gamePanel.addEventListener('close', () => {
   renderReward();
 });
 
-async function startGame(name) {
-  if (launching || activeGame || !Object.hasOwn(games, name)) return;
-  launching = true;
-  const allowed = await rewards.redeem();
-  launching = false;
-  renderReward();
+function prepareGame(name) {
+  if (launching || pendingGame || activeGame || !Object.hasOwn(games, name)) return;
+  pendingGame = games[name]();
   gameChoices.hidden = true;
-  if (!allowed || !gamePanel.open) {
-    if (gamePanel.open) gameStatus.textContent = '这次奖励已使用，继续跟读就能再解锁。';
+  gamePlay.hidden = false;
+  gameButtons.hidden = true;
+  startButton.hidden = false;
+  startButton.disabled = false;
+  gameTime.textContent = '未开始';
+  gameStatus.textContent = '准备好后再开始。';
+  document.getElementById('game-hint').textContent = pendingGame.hint;
+  pendingGame.draw();
+  startButton.focus();
+}
+
+startButton.onclick = async () => {
+  if (launching || !pendingGame || !gamePanel.open) return;
+  const selected = pendingGame;
+  launching = true;
+  startButton.disabled = true;
+  let allowed;
+  try {
+    allowed = await rewards.redeem();
+  } catch {
+    if (gamePanel.open && pendingGame === selected) {
+      startButton.disabled = false;
+      gameStatus.textContent = '暂时无法开始，请再试一次。';
+    }
+    return;
+  } finally {
+    launching = false;
+  }
+  renderReward();
+  if (!gamePanel.open || pendingGame !== selected) return;
+  if (!allowed) {
+    finishGame('这次奖励已使用，继续跟读就能再解锁。');
     return;
   }
-  activeGame = games[name]();
+  pendingGame = undefined;
+  activeGame = selected;
   deadline = Date.now() + gameDuration;
   previousFrame = performance.now();
-  gamePlay.hidden = false;
-  document.getElementById('game-hint').textContent = activeGame.hint;
+  startButton.hidden = true;
+  gameButtons.hidden = false;
   for (const button of gameButtons.children) button.hidden = !activeGame.keys.includes(button.dataset.key);
   gameStatus.textContent = '';
   gameTime.textContent = '60 秒';
   gameButtons.querySelector('button:not([hidden])')?.focus();
   frame = requestAnimationFrame(step);
-}
+};
 
 function step(now) {
   const remaining = deadline - Date.now();
@@ -85,7 +116,7 @@ function step(now) {
 }
 
 gameChoices.addEventListener('click', event => {
-  if (event.target.dataset.game) void startGame(event.target.dataset.game);
+  if (event.target.dataset.game) prepareGame(event.target.dataset.game);
 });
 gameButtons.addEventListener('click', event => {
   if (activeGame && Date.now() < deadline && event.target.dataset.key) activeGame.input(event.target.dataset.key);
