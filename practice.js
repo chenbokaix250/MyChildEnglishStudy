@@ -22,15 +22,13 @@ let sentenceVersion = 0;
 let demoStarted = false;
 let replayStarted = false;
 const firstSentencePracticed = new Set();
-const firstScores = new Map();
 let recordingScore;
 let finalVisitDone = false;
 let rewardQueue = Promise.resolve();
 
-function submitReward(lessonNumber, first, second) {
+function submitReward(sentenceNumber, score) {
   rewardQueue = rewardQueue.then(async () => {
-    const scores = await Promise.all([first, second]);
-    await rewards.finish(lessonNumber, scores);
+    await rewards.finish(sentenceNumber, await score);
     renderReward();
   }).catch(() => {});
 }
@@ -165,7 +163,7 @@ function render() {
     button.setAttribute('aria-pressed', index === sentence);
     button.onclick = () => {
       if (index === 1 && !canSelectSecond()) return;
-      if (index === 1 && sentence === 0 && canAdvance()) rememberFirst();
+      if (index === 1 && sentence === 0 && canAdvance()) firstSentencePracticed.add(lesson);
       select(lesson, index);
       get('sentences').children[index].focus();
     };
@@ -209,24 +207,13 @@ get('previous').onclick = () => {
   if (sentence) select(lesson, 0);
   else select(lesson - 1, firstSentencePracticed.has(lesson - 1) || completed.has(lesson) ? 1 : 0, true);
 };
-function rememberFirst() {
-  firstSentencePracticed.add(lesson);
-  firstScores.set(lesson, recordingScore);
-}
-
 get('next').onclick = () => {
   if (!canAdvance()) return;
   if (!sentence) {
-    rememberFirst();
+    firstSentencePracticed.add(lesson);
     return select(lesson, 1);
   }
   const lastLesson = lesson === lessons.length - 1;
-  if (firstScores.has(lesson)) {
-    submitReward(lesson + 1, firstScores.get(lesson), recordingScore);
-    firstScores.delete(lesson);
-  } else if (!completed.has(lesson + 1)) {
-    submitReward(lesson + 1, null, recordingScore);
-  }
   if (lastLesson) finalVisitDone = true;
   if (completed.has(lesson + 1)) {
     if (!lastLesson) return select(lesson + 1, 0, true);
@@ -348,6 +335,7 @@ get('play').onclick = async () => {
       await audio.play();
       if (recordingUrl === currentUrl) {
         previewing = !audio.paused;
+        if (!replayStarted) submitReward(lesson * 2 + sentence + 1, recordingScore);
         replayStarted = true;
         announce('可以继续，也可以听完这段录音。');
       }
