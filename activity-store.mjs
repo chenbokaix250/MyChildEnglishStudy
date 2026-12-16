@@ -40,17 +40,21 @@ export function activityStore(folder) {
   return {
     add(event) {
       if (!event || typeof event.id !== 'string' || !uuid.test(event.id) || !types.has(event.kind)) return false;
-      const { id, kind, time, lesson, sentence, score, scoreVersion } = event;
+      const { id, kind, time, lesson, sentence, score, scoreVersion, wordItem } = event;
       if (!Number.isSafeInteger(time) || time < Date.UTC(2026, 0, 1) || time > Date.now() + 300_000) return false;
       const word = kind.startsWith('word_');
-      const hasLesson = word || ['demo', 'record', 'score', 'complete'].includes(kind);
+      // Standalone word items use the position column with no associated lesson.
+      const standalone = word && wordItem !== undefined;
+      if (standalone && (lesson !== undefined || sentence !== undefined ||
+          !Number.isInteger(wordItem) || wordItem < 1 || wordItem > 10)) return false;
+      const hasLesson = !standalone && (word || ['demo', 'record', 'score', 'complete'].includes(kind));
       const hasSentence = word || ['demo', 'record', 'score'].includes(kind);
       const hasScore = kind === 'score' || (word && kind !== 'word_record');
       if (hasLesson && (!Number.isInteger(lesson) || lesson < 1 || lesson > 100)) return false;
-      if (hasSentence && sentence !== 1 && sentence !== 2) return false;
+      if (hasSentence && !standalone && sentence !== 1 && sentence !== 2) return false;
       if (hasScore && (!Number.isInteger(score) || score < 0 || score > 100)) return false;
       insert.run(id, date.format(time), time, kind, hasLesson ? lesson : null,
-        hasSentence ? sentence : null, hasScore ? score : null,
+        standalone ? wordItem : hasSentence ? sentence : null, hasScore ? score : null,
         (kind === 'score' || kind === 'word_score') && scoreVersion === 2 ? 2 : null);
       return true;
     },

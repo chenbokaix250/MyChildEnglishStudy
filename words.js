@@ -5,17 +5,24 @@ const lessons = byId('word-lesson');
 const modes = [...byId('word-modes').querySelectorAll('button')];
 const demo = new Audio();
 const replay = new Audio();
-const start = Number(new URLSearchParams(location.search).get('lesson'));
+const params = new URLSearchParams(location.search);
+const start = Number(params.get('lesson'));
+const lessonWords = wordLessons.flat();
+const allWords = [...lessonWords, ...starterWords];
 const wordsPerGroup = 10;
 const groupCount = wordLessons.length * 2 / wordsPerGroup;
-let group = Number.isInteger(start) && start >= 1 && start <= wordLessons.length ? Math.floor((start - 1) / 5) : 0;
+let group = params.get('set') === 'starter' ? groupCount :
+  Number.isInteger(start) && start >= 1 && start <= wordLessons.length ? Math.floor((start - 1) / 5) : 0;
+const isStarter = () => group === groupCount;
+const itemNumber = () => index % wordsPerGroup + 1;
+const wordKey = wordIndex => wordIndex >= lessonWords.length ? 'starter-' + (wordIndex - lessonWords.length + 1) : wordIndex;
 const progressKey = 'bear-english-word-progress';
 let progress = {};
 try { progress = JSON.parse(localStorage.getItem(progressKey) || '{}') || {}; } catch {}
 const skills = { repeat: '跟读', spell: '拼写', translate: '翻译' };
 const spellingVariants = { colour: ['color'], bike: ['bicycle'] };
 const lastWord = () => (group + 1) * wordsPerGroup - 1;
-const done = (wordIndex, skill) => progress[wordIndex]?.[skill] === true;
+const done = (wordIndex, skill) => progress[wordKey(wordIndex)]?.[skill] === true;
 const ready = wordIndex => Object.keys(skills).every(skill => done(wordIndex, skill));
 function resumeIndex() {
   for (let i = group * wordsPerGroup; i <= lastWord(); i++) if (!ready(i)) return i;
@@ -40,19 +47,23 @@ function showWordScore(message = scoreMessage) {
 }
 
 function markDone(skill) {
-  progress[index] = { ...progress[index], [skill]: true };
+  const key = wordKey(index);
+  progress[key] = { ...progress[key], [skill]: true };
   try { localStorage.setItem(progressKey, JSON.stringify(progress)); } catch {}
   controls();
 }
 
-const entry = () => wordLessons[Math.floor(index / 2)][index % 2];
-const eventData = () => ({ lesson: Math.floor(index / 2) + 1, sentence: index % 2 + 1 });
-const demoUrl = () => '/words-audio/' + (index + 1) + '.m4a?v=daniel-2';
+const entry = () => allWords[index];
+const eventData = () => isStarter() ? { wordItem: itemNumber() } :
+  { lesson: Math.floor(index / 2) + 1, sentence: index % 2 + 1 };
+const demoUrl = () => '/words-audio/' + (isStarter() ? 'starter-' + itemNumber() : (index + 1)) + '.m4a?v=daniel-2';
 const status = text => { byId('word-status').textContent = text; };
 
 for (let i = 0; i < groupCount; i++) {
   lessons.add(new Option('第 ' + (i * 5 + 1) + '–' + ((i + 1) * 5) + ' 课', i));
 }
+
+lessons.add(new Option('单词专项 · 第一组', groupCount));
 
 function controls() {
   const busy = recording || pending;
@@ -117,8 +128,10 @@ function render(newWord = true) {
   byId('word-spelling-hint').textContent = word.split(' ').map(part => part.replace(/[a-z]/gi, '＿')).join(' ');
   byId('word-submit').disabled = false;
   if (mode === 'translate') {
-    const all = wordLessons.flat();
-    const distractors = [7, 19, 33].map(offset => all[(index + offset) % all.length][1]);
+    const options = isStarter() ? starterWords : lessonWords;
+    const offsetIndex = isStarter() ? itemNumber() - 1 : index;
+    const offsets = isStarter() ? [2, 5, 7] : [7, 19, 33];
+    const distractors = offsets.map(offset => options[(offsetIndex + offset) % options.length][1]);
     const choices = [...new Set(distractors.filter(value => value !== chinese))].slice(0, 2);
     choices.splice(index % (choices.length + 1), 0, chinese);
     byId('word-translate').replaceChildren(...choices.map(choice => {

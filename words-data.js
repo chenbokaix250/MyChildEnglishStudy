@@ -1000,3 +1000,46 @@ const wordLessons = [
     ]
   ]
 ];
+
+const starterWords = [
+  [
+    "empty",
+    "空的"
+  ],
+  [
+    "full",
+    "满的"
+  ],
+  [
+    "large",
+    "大的"
+  ],
+  [
+    "sharp",
+    "锋利的"
+  ],
+  [
+    "little",
+    "小的"
+  ],
+  [
+    "bottle",
+    "瓶子"
+  ],
+  [
+    "blunt",
+    "钝的"
+  ],
+  [
+    "knife",
+    "刀"
+  ],
+  [
+    "fork",
+    "叉子"
+  ],
+  [
+    "spoon",
+    "勺子"
+  ]
+];
